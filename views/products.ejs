@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD App Example</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-4 bg-white p-0 shadow-sm" style="max-width: 900px;">
+        <h2 class="text-center bg-dark text-white p-3 mb-4">CRUD App Example</h2>
+        
+        <div class="row p-4">
+            <div class="col-md-5 pe-4">
+                <h4 class="fw-bold mb-3"><%= editingProduct ? 'Update Product Info' : 'Add Product Info' %></h4>
+                
+                <form action="<%= editingProduct ? '/products/update/' + editingProduct._id : '/products/add' %>" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Name:</label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter product name" 
+                               value="<%= editingProduct ? editingProduct.name : '' %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Price:</label>
+                        <input type="number" name="price" class="form-control" placeholder="Enter price"
+                               value="<%= editingProduct ? editingProduct.price : '' %>" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4 me-2">Submit</button>
+                    <a href="/products" class="btn btn-secondary px-4">Reset</a>
+                </form>
+            </div>
+
+            <div class="col-md-7 border-start ps-4">
+                <h4 class="fw-bold mb-3">Product List</h4>
+                <table class="table align-middle">
+                    <thead>
+                        <tr class="border-bottom border-2">
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (products && products.length === 0) { %>
+                            <tr><td colspan="4" class="text-center text-muted">Chưa có sản phẩm nào</td></tr>
+                        <% } else { %>
+                            <% products.forEach(function(prod, index) { %>
+                                <tr>
+                                    <td class="fw-bold"><%= index + 1 %></td>
+                                    <td><%= prod.name %></td>
+                                    <td><%= prod.price %>đ</td>
+                                    <td>
+                                        <a href="/products/edit/<%= prod._id %>" class="btn btn-link text-decoration-none text-dark me-2">Edit</a>
+                                        <a href="/products/delete/<%= prod._id %>" class="btn btn-link text-decoration-none text-dark" 
+                                           onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm?')">Del</a>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
